@@ -138,8 +138,8 @@ fn get_galaxy_pairs(image: &SpaceImage) -> Pairs {
 
     galaxies
         .iter()
-        .tuple_combinations::<(_, _)>()
-        .map(|(p1, p2)| (*p1, *p2))
+        .array_combinations::<2>()
+        .map(|[p1, p2]| (*p1, *p2))
         .collect::<Pairs>()
 }
 
