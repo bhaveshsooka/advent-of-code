@@ -7,6 +7,7 @@ where
 import Data.List (sort)
 import Data.Text qualified as T
 import Text.Parsec qualified as P
+import Util.ListUtils (mergeRanges)
 import Util.ParseUtils (parseAoCInput)
 
 part1 :: T.Text -> Int
@@ -28,18 +29,6 @@ type Max = Integer
 type Ingredient = Integer
 
 type IngredientRange = (Min, Max)
-
--- Turn into util
-mergeRanges :: (Ord a) => [(a, a)] -> [(a, a)] -> [(a, a)]
-mergeRanges [] acc = acc
-mergeRanges ((cmin, cmax) : xs) acc =
-  if cmin <= pmax
-    then mergeRanges xs newAcc
-    else mergeRanges xs $ acc ++ [(cmin, cmax)]
-  where
-    newAcc = take (length acc - 1) acc ++ [(pmin, newMax)]
-    newMax = max cmax pmax
-    (pmin, pmax) = last acc
 
 parseIngredientDB :: T.Text -> ([IngredientRange], [Ingredient])
 parseIngredientDB input = parseAoCInput input ingredientDBParser "ingredientDBParser"

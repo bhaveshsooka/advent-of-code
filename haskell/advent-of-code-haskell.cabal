@@ -125,6 +125,7 @@ executable advent-of-code-haskell
     AOC2023.Day02
     AOC2023.Day03
     AOC2023.Day04
+    AOC2023.Day05
     AOC2023.Module
     AOC2024.Day01
     AOC2024.Day02
@@ -190,6 +191,7 @@ executable advent-of-code-haskell
     , scientific
     , text
     , time
+    , table-layout
     , unordered-containers
     , vector
     , word8

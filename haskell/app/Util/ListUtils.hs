@@ -2,6 +2,7 @@ module Util.ListUtils
   ( combinations,
     chunksOf,
     slidingWindow,
+    mergeRanges,
   )
 where
 
@@ -26,3 +27,16 @@ slidingWindow size step xs
   | otherwise = window : slidingWindow size step (drop step xs)
   where
     window = take size xs
+
+-- mergeRanges takes a list of ranges and merges them into a list of non-overlapping ranges
+-- mergeRanges [(1, 3), (2, 4)] [(1, 4), (5, 6)] -> [(1, 4), (5, 6)]
+mergeRanges :: (Ord a) => [(a, a)] -> [(a, a)] -> [(a, a)]
+mergeRanges [] acc = acc
+mergeRanges ((cmin, cmax) : xs) acc =
+  if cmin <= pmax
+    then mergeRanges xs newAcc
+    else mergeRanges xs $ acc ++ [(cmin, cmax)]
+  where
+    newAcc = take (length acc - 1) acc ++ [(pmin, newMax)]
+    newMax = max cmax pmax
+    (pmin, pmax) = last acc
