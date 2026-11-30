@@ -154,6 +154,8 @@ executable advent-of-code-haskell
     AOC2025.Day06
     AOC2025.Day07
     AOC2025.Module
+    AOC2026.Day01
+    AOC2026.Module
     Model
     Util.AOCHttpUtils
     Util.AOCUtils

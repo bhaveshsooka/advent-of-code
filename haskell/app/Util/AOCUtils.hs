@@ -1,8 +1,8 @@
-module Util.AOCUtils
-  ( printDay,
-    printYear,
-    printYears,
-  )
+module Util.AOCUtils (
+  printDay,
+  printYear,
+  printYears,
+)
 where
 
 import AOC2015.Module qualified as AOC2015
@@ -16,20 +16,21 @@ import AOC2022.Module qualified as AOC2022
 import AOC2023.Module qualified as AOC2023
 import AOC2024.Module qualified as AOC2024
 import AOC2025.Module qualified as AOC2025
+import AOC2026.Module qualified as AOC2026
 import Control.Monad (forM_)
 import Data.IORef (modifyIORef', newIORef, readIORef)
 import Data.Time.Clock qualified as Clock
 import GHC.IO (evaluate)
-import Model
-  ( AOCDayImpl (..),
-    AOCDaySolution (..),
-    AOCInputData,
-    AOCResultStat,
-    AOCResultStatRecord (..),
-    AOCShow (aocShow),
-    AOCYearDay,
-    AOCYearDays,
-  )
+import Model (
+  AOCDayImpl (..),
+  AOCDaySolution (..),
+  AOCInputData,
+  AOCResultStat,
+  AOCResultStatRecord (..),
+  AOCShow (aocShow),
+  AOCYearDay,
+  AOCYearDays,
+ )
 import Text.Printf (printf)
 import Util.AOCHttpUtils (fetchData)
 import Util.TimeUtils (formatNominalDiffTime)
@@ -52,8 +53,8 @@ printTable (year, days) = do
               if length p1v <= 28 && length p2v <= 28
                 then (stat : rows, after)
                 else
-                  ( stat {p1SolValue = "Printed below", p2SolValue = "Printed below"} : rows,
-                    stat : after
+                  ( stat{p1SolValue = "Printed below", p2SolValue = "Printed below"} : rows
+                  , stat : after
                   )
           )
           ([], [])
@@ -63,45 +64,45 @@ printTable (year, days) = do
   printTableFooter
   forM_ afterTableRows printAfterTableRow
   printf "\n"
-  where
-    printAfterTableRow :: AOCResultStatRecord -> IO ()
-    printAfterTableRow (ResultStatRecord day p1v _ p2v _) = do
-      printf "Day%02d-P1\n" day
-      putStrLn p1v
-      printf "Day%02d-P2\n" day
-      putStr p2v
-    printTableHeader :: Clock.NominalDiffTime -> IO ()
-    printTableHeader totalTime = do
-      let totalTimeText = padLeftVisible 10 (formatNominalDiffTime totalTime)
-      printf "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n"
-      printf "┃ Advent of Code                                                  %4d - Total time: %s ┃\n" year totalTimeText
-      printf "┣━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┫\n"
-      printf "┃ Day ┃                Part 1 Answer ┃ Part 1 Time ┃                Part 2 Answer ┃ Part 2 Time ┃\n"
-      printf "┣━━━━━╋━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━┫\n"
-    printTableRow :: AOCResultStatRecord -> IO ()
-    printTableRow (ResultStatRecord day p1v p1t p2v p2t) = do
-      let t1 = padLeftVisible 11 (formatNominalDiffTime p1t)
-      let t2 = padLeftVisible 11 (formatNominalDiffTime p2t)
-      printf "┃ %3s ┃ %28s ┃ %s ┃ %28s ┃ %s ┃\n" (printf "%02d" day :: String) p1v t1 p2v t2
-    printTableFooter :: IO ()
-    printTableFooter =
-      printf "┗━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━┛\n"
+ where
+  printAfterTableRow :: AOCResultStatRecord -> IO ()
+  printAfterTableRow (ResultStatRecord day p1v _ p2v _) = do
+    printf "Day%02d-P1\n" day
+    putStrLn p1v
+    printf "Day%02d-P2\n" day
+    putStr p2v
+  printTableHeader :: Clock.NominalDiffTime -> IO ()
+  printTableHeader totalTime = do
+    let totalTimeText = padLeftVisible 10 (formatNominalDiffTime totalTime)
+    printf "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n"
+    printf "┃ Advent of Code                                                  %4d - Total time: %s ┃\n" year totalTimeText
+    printf "┣━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┫\n"
+    printf "┃ Day ┃                Part 1 Answer ┃ Part 1 Time ┃                Part 2 Answer ┃ Part 2 Time ┃\n"
+    printf "┣━━━━━╋━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━╋━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╋━━━━━━━━━━━━━┫\n"
+  printTableRow :: AOCResultStatRecord -> IO ()
+  printTableRow (ResultStatRecord day p1v p1t p2v p2t) = do
+    let t1 = padLeftVisible 11 (formatNominalDiffTime p1t)
+    let t2 = padLeftVisible 11 (formatNominalDiffTime p2t)
+    printf "┃ %3s ┃ %28s ┃ %s ┃ %28s ┃ %s ┃\n" (printf "%02d" day :: String) p1v t1 p2v t2
+  printTableFooter :: IO ()
+  printTableFooter =
+    printf "┗━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━┻━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┻━━━━━━━━━━━━━┛\n"
 
-    padLeftVisible :: Int -> String -> String
-    padLeftVisible width txt = replicate (max 0 (width - visibleLength txt)) ' ' <> txt
+  padLeftVisible :: Int -> String -> String
+  padLeftVisible width txt = replicate (max 0 (width - visibleLength txt)) ' ' <> txt
 
-    visibleLength :: String -> Int
-    visibleLength = length . stripAnsi
+  visibleLength :: String -> Int
+  visibleLength = length . stripAnsi
 
-    stripAnsi :: String -> String
-    stripAnsi [] = []
-    stripAnsi ('\ESC' : '[' : xs) = stripAnsi (dropAnsiSuffix xs)
-    stripAnsi (x : xs) = x : stripAnsi xs
+  stripAnsi :: String -> String
+  stripAnsi [] = []
+  stripAnsi ('\ESC' : '[' : xs) = stripAnsi (dropAnsiSuffix xs)
+  stripAnsi (x : xs) = x : stripAnsi xs
 
-    dropAnsiSuffix :: String -> String
-    dropAnsiSuffix [] = []
-    dropAnsiSuffix ('m' : xs) = xs
-    dropAnsiSuffix (_ : xs) = dropAnsiSuffix xs
+  dropAnsiSuffix :: String -> String
+  dropAnsiSuffix [] = []
+  dropAnsiSuffix ('m' : xs) = xs
+  dropAnsiSuffix (_ : xs) = dropAnsiSuffix xs
 
 runAndGetStats :: AOCYearDays -> IO AOCResultStat
 runAndGetStats (year, days) = do
@@ -113,24 +114,24 @@ runAndGetStats (year, days) = do
   totalTime <- readIORef totalTimeRef
   results <- readIORef resultsRef
   pure (totalTime, results)
-  where
-    mkRec = ResultStatRecord
-    processImpl impl day ttRef resRef = case impl of
-      AOCNoYear -> updateRefs (AOCDayNoSolution "") day ttRef resRef
-      AOCNoDay -> updateRefs (AOCDayNoSolution "") day ttRef resRef
-      _ -> do
-        input <- fetchData (year, day)
-        result <- benchImpl impl input
-        updateRefs result day ttRef resRef
-    updateRefs res day ttRef resRef = case res of
-      AOCDayNoSolution _ ->
-        modifyIORef' resRef (<> [mkRec day "" 0 "" 0])
-      AOCDayPartSolution (r1, t1) -> do
-        modifyIORef' ttRef (+ t1)
-        modifyIORef' resRef (<> [mkRec day r1 t1 "" 0])
-      AOCDayPartsSolution (r1, t1) (r2, t2) -> do
-        modifyIORef' ttRef (+ (t1 + t2))
-        modifyIORef' resRef (<> [mkRec day r1 t1 r2 t2])
+ where
+  mkRec = ResultStatRecord
+  processImpl impl day ttRef resRef = case impl of
+    AOCNoYear -> updateRefs (AOCDayNoSolution "") day ttRef resRef
+    AOCNoDay -> updateRefs (AOCDayNoSolution "") day ttRef resRef
+    _ -> do
+      input <- fetchData (year, day)
+      result <- benchImpl impl input
+      updateRefs result day ttRef resRef
+  updateRefs res day ttRef resRef = case res of
+    AOCDayNoSolution _ ->
+      modifyIORef' resRef (<> [mkRec day "" 0 "" 0])
+    AOCDayPartSolution (r1, t1) -> do
+      modifyIORef' ttRef (+ t1)
+      modifyIORef' resRef (<> [mkRec day r1 t1 "" 0])
+    AOCDayPartsSolution (r1, t1) (r2, t2) -> do
+      modifyIORef' ttRef (+ (t1 + t2))
+      modifyIORef' resRef (<> [mkRec day r1 t1 r2 t2])
 
 benchImpl :: AOCDayImpl -> AOCInputData -> IO AOCDaySolution
 benchImpl (AOCPartFunction part) input = do
@@ -163,4 +164,5 @@ getParts (year, day) =
     2023 -> AOC2023.getParts day
     2024 -> AOC2024.getParts day
     2025 -> AOC2025.getParts day
+    2026 -> AOC2026.getParts day
     _ -> AOCNoYear
