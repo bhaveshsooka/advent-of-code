@@ -61,8 +61,7 @@ executable advent-of-code-haskell
   main-is:          Main.hs
 
   -- GHC options for this executable.
-  ghc-options:      -Wall -O2 -threaded -rtsopts -with-rtsopts=-N
-
+  ghc-options:      -Wall -O2 -threaded -rtsopts "-with-rtsopts=-N -qn2"
   -- Modules included in this executable, other than Main.
   other-modules:
     AOC2015.Day01
