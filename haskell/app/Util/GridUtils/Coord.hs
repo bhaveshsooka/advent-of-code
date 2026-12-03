@@ -1,14 +1,15 @@
-module Util.GridUtils.Coord
-  ( Coord (..),
-    Block,
-    manhattanDistance,
-    neighbors8,
-    neighbors4,
-    neighbors4Diagonal,
-    deltas8,
-    deltas4,
-    deltas4Diagonal,
-  )
+module Util.GridUtils.Coord (
+  Coord (..),
+  Block,
+  manhattanDistance,
+  euclidianDistance,
+  neighbors8,
+  neighbors4,
+  neighbors4Diagonal,
+  deltas8,
+  deltas4,
+  deltas4Diagonal,
+)
 where
 
 import Data.Hashable (Hashable (hashWithSalt))
@@ -40,30 +41,36 @@ instance Hashable Coord where
 manhattanDistance :: Coord -> Coord -> Int
 manhattanDistance (Coord x1 y1) (Coord x2 y2) = abs (x1 - x2) + abs (y1 - y2)
 
+euclidianDistance :: Coord -> Coord -> Double
+euclidianDistance (Coord x1 y1) (Coord x2 y2) = sqrt (dx * dx + dy * dy)
+ where
+  dx = fromIntegral (x2 - x1)
+  dy = fromIntegral (y2 - y1)
+
 deltas8 :: [Coord]
 deltas8 =
   [ Coord x y
-    | x <- [-1 .. 1],
-      y <- [-1 .. 1],
-      x /= 0 || y /= 0
+  | x <- [-1 .. 1]
+  , y <- [-1 .. 1]
+  , x /= 0 || y /= 0
   ]
 
 deltas4 :: [Coord]
 deltas4 =
   [ Coord x y
-    | x <- [-1 .. 1],
-      y <- [-1 .. 1],
-      x /= 0 || y /= 0,
-      abs x + abs y == 1
+  | x <- [-1 .. 1]
+  , y <- [-1 .. 1]
+  , x /= 0 || y /= 0
+  , abs x + abs y == 1
   ]
 
 deltas4Diagonal :: [Coord]
 deltas4Diagonal =
   [ Coord x y
-    | x <- [-1 .. 1],
-      y <- [-1 .. 1],
-      x /= 0 || y /= 0,
-      abs x + abs y == 2
+  | x <- [-1 .. 1]
+  , y <- [-1 .. 1]
+  , x /= 0 || y /= 0
+  , abs x + abs y == 2
   ]
 
 neighbors8 :: Coord -> [Coord]
