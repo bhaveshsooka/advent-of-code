@@ -15,16 +15,10 @@ part1 input = foldr (\(e, _) acc -> acc + countSquares gridInfo e) 0 topLefts
   topLefts = V.filter (\(_, c') -> c' == '#') g
   gridInfo@(g, _, _) = G.parseGrid id input
 
--- part2 :: T.Text -> Int
-part2 input = length possibleSquares
+part2 :: T.Text -> Int
+part2 input = foldr (\(e, _) acc -> acc + countSquares' gridInfo e) 0 topLefts
  where
-  possibleSquares =
-    [ (c1, c2)
-    | c1@(Coord x1 y1, _) <- trees
-    , c2@(Coord x2 y2, _) <- trees
-    , c1 /= c2
-    ]
-  trees = V.toList $ V.filter (\(_, c') -> c' == '#') g
+  topLefts = V.filter (\(_, c') -> c' == '#') g
   gridInfo@(g, _, _) = G.parseGrid id input
 
 countSquares :: G.GridInfo Char -> Coord -> Int
@@ -32,7 +26,17 @@ countSquares gi@(grid, _, _) (Coord x y) = foldr (\p acc -> if isSquare p then a
  where
   rightPoints = V.filter (\(Coord x' y', c') -> x == x' && y' > y && c' == '#') grid
   isSquare (Coord _ ry, _) =
-    (G.inBounds gi bottomLeft && G.inBounds gi bottomRight) && (G.findValByCoord gi (Coord (x + ry - y) y) == '#' && G.findValByCoord gi (Coord (x + ry - y) ry) == '#')
+    (G.inBounds gi bottomLeft && G.inBounds gi bottomRight) && (G.findValByCoord gi bottomLeft == '#' && G.findValByCoord gi bottomRight == '#')
    where
     bottomLeft = Coord (x + ry - y) y
     bottomRight = Coord (x + ry - y) ry
+
+countSquares' :: G.GridInfo Char -> Coord -> Int
+countSquares' gi@(grid, _, _) (Coord x1 y1) = foldr (\(p, _) acc -> if isSquare p then acc + 1 else acc) 0 rightPoints
+ where
+  rightPoints = V.filter (\(Coord x' y', c') -> x1 <= x' && y' > y1 && c' == '#') grid
+  isSquare (Coord x2 y2) =
+    (G.inBounds gi bottomLeft && G.inBounds gi bottomRight) && (G.findValByCoord gi bottomLeft == '#' && G.findValByCoord gi bottomRight == '#')
+   where
+    bottomLeft = Coord (x1 + (y2 - y1)) (y1 - (x2 - x1))
+    bottomRight = Coord (x2 + (y2 - y1)) (y2 - (x2 - x1))
