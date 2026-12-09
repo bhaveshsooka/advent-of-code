@@ -22,7 +22,6 @@ shortestSequence barcode = until fits (+ 1) 1
   step n (col, seen) c
     | c == '?' = Just (next, seen)
     | Just c' <- M.lookup col seen, c' /= c = Nothing
-    -- \| M.member col seen = if (seen M.! col) /= c then Nothing else Just (next, seen)
     | otherwise = Just (next, M.insert col c seen)
    where
     next = if col + 1 == n then 0 else col + 1
